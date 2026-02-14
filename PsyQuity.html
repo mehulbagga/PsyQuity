@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PsyQuity | Systematic Technical Trading & Psychology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-charcoal: #1A1A1B;
+            --darker-bg: #0F0F10;
+            --clean-green: #00FF88;
+            --pure-white: #FFFFFF;
+            --muted-text: #B8B8B8;
+            --border-gray: #2A2A2B;
+            --card-bg: #212122;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--deep-charcoal);
+            color: var(--pure-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 27, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--clean-green);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted-text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--clean-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--deep-charcoal) 100%);
+            position: relative;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 136, 0.03) 2px, rgba(0, 255, 136, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 255, 136, 0.03) 2px, rgba(0, 255, 136, 0.03) 4px);
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 1000px;
+            padding: 0 2rem;
+        }
+
+        .hero-subtitle {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--clean-green);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--clean-green);
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--muted-text);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-primary, .cta-secondary {
+            padding: 1.2rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            border: 2px solid transparent;
+        }
+
+        .cta-primary {
+            background: var(--clean-green);
+            color: var(--deep-charcoal);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: var(--pure-white);
+            border: 2px solid var(--clean-green);
+        }
+
+        .cta-secondary:hover {
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        /* Institutional Advantage */
+        .institutional {
+            padding: 8rem 5%;
+            background: var(--deep-charcoal);
+            position: relative;
+        }
+
+        .section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--clean-green);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            letter-spacing: -1px;
+        }
+
+        .institutional-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .institutional-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-box {
+            background: var(--card-bg);
+            padding: 2rem;
+            border: 1px solid var(--border-gray);
+            border-radius: 4px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--clean-green);
+            margin-bottom: 0.5rem;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--muted-text);
+            letter-spacing: 0.5px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .comparison-card {
+            background: var(--card-bg);
+            padding: 3rem;
+            border: 1px solid var(--border-gray);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .comparison-card.retail {
+            border-left: 3px solid #FF4444;
+        }
+
+        .comparison-card.institutional {
+            border-left: 3px solid var(--clean-green);
+        }
+
+        .comparison-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .comparison-list {
+            list-style: none;
+        }
+
+        .comparison-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-gray);
+            color: var(--muted-text);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .comparison-list li:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-list li::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .retail .comparison-list li::before {
+            background: #FF4444;
+        }
+
+        .institutional .comparison-list li::before {
+            background: var(--clean-green);
+        }
+
+        /* Masterclass Section */
+        .masterclass {
+            padding: 8rem 5%;
+            background: var(--darker-bg);
+        }
+
+        .masterclass-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .masterclass-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+        }
+
+        .masterclass-content p {
+            font-size: 1.125rem;
+            color: var(--muted-text);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .curriculum {
+            list-style: none;
+            margin-bottom: 3rem;
+        }
+
+        .curriculum li {
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-gray);
+            border-left: 3px solid var(--clean-green);
+            border-radius: 4px;
+        }
+
+        .curriculum-title {
+            font-weight: 600;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+            color: var(--pure-white);
+        }
+
+        .curriculum-desc {
+            color: var(--muted-text);
+            font-size: 0.95rem;
+        }
+
+        .masterclass-card {
+            background: var(--card-bg);
+            padding: 3rem;
+            border: 1px solid var(--border-gray);
+            border-radius: 4px;
+            position: sticky;
+            top: 120px;
+        }
+
+        .price-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--clean-green);
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .duration {
+            color: var(--muted-text);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .benefits {
+            list-style: none;
+            margin-bottom: 2.5rem;
+        }
+
+        .benefits li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-gray);
+            color: var(--muted-text);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .benefits li:last-child {
+            border-bottom: none;
+        }
+
+        .benefits li::before {
+            content: '✓';
+            color: var(--clean-green);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .bonus-badge {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--clean-green);
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .bonus-badge strong {
+            color: var(--clean-green);
+        }
+
+        /* 1:1 Audit Section */
+        .audit {
+            padding: 8rem 5%;
+            background: var(--deep-charcoal);
+        }
+
+        .audit-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .audit-intro {
+            max-width: 800px;
+            margin-bottom: 4rem;
+        }
+
+        .audit-intro h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+        }
+
+        .audit-intro p {
+            font-size: 1.125rem;
+            color: var(--muted-text);
+            line-height: 1.8;
+        }
+
+        .audit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .audit-feature {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border: 1px solid var(--border-gray);
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+
+        .audit-feature:hover {
+            border-color: var(--clean-green);
+        }
+
+        .audit-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .audit-feature h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .audit-feature p {
+            color: var(--muted-text);
+            line-height: 1.7;
+        }
+
+        .audit-cta {
+            background: var(--card-bg);
+            border: 2px solid var(--clean-green);
+            padding: 3rem;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .audit-cta h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .audit-cta p {
+            color: var(--muted-text);
+            margin-bottom: 2rem;
+        }
+
+        /* Credentials Section */
+        .credentials {
+            padding: 8rem 5%;
+            background: var(--darker-bg);
+        }
+
+        .credentials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .credentials h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            letter-spacing: -1px;
+        }
+
+        .credentials-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .credentials-intro {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .credentials-intro p {
+            font-size: 1.125rem;
+            color: var(--muted-text);
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .qualifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .qualification-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border: 1px solid var(--border-gray);
+            border-radius: 4px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .qualification-card:hover {
+            border-color: var(--clean-green);
+            transform: translateY(-5px);
+        }
+
+        .qual-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .qualification-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0.75rem;
+            color: var(--pure-white);
+        }
+
+        .qualification-card p {
+            color: var(--muted-text);
+            font-size: 0.95rem;
+        }
+
+        .linkedin-connect {
+            background: var(--card-bg);
+            border: 1px solid var(--border-gray);
+            padding: 3rem;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .linkedin-connect p {
+            color: var(--muted-text);
+            margin-bottom: 2rem;
+            font-size: 1.125rem;
+        }
+
+        .linkedin-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: #0A66C2;
+            color: var(--pure-white);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .linkedin-btn:hover {
+            background: #004182;
+            transform: translateY(-2px);
+        }
+
+        /* Support Section */
+        .support {
+            padding: 8rem 5%;
+            background: var(--deep-charcoal);
+        }
+
+        .support-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .support h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            letter-spacing: -1px;
+        }
+
+        .support-subtitle {
+            text-align: center;
+            color: var(--muted-text);
+            margin-bottom: 4rem;
+            font-size: 1.125rem;
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            padding: 3rem;
+            border: 1px solid var(--border-gray);
+            border-radius: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: var(--pure-white);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--deep-charcoal);
+            border: 1px solid var(--border-gray);
+            border-radius: 4px;
+            color: var(--pure-white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--clean-green);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--clean-green);
+            color: var(--deep-charcoal);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--clean-green);
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            color: var(--clean-green);
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker-bg);
+            padding: 4rem 5%;
+            border-top: 1px solid var(--border-gray);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--clean-green);
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+        }
+
+        .footer-tagline {
+            color: var(--muted-text);
+            margin-bottom: 3rem;
+            font-size: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--muted-text);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--clean-green);
+        }
+
+        .copyright {
+            color: var(--muted-text);
+            font-size: 0.875rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .masterclass-container,
+            .comparison-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .masterclass-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-description {
+                font-size: 1.125rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                width: 100%;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .cta-primary, .cta-secondary {
+                width: 100%;
+                text-align: center;
+                padding: 1rem 1.5rem;
+                font-size: 0.95rem;
+                white-space: normal;
+                line-height: 1.4;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .institutional,
+            .masterclass,
+            .audit,
+            .credentials,
+            .support {
+                padding: 4rem 5%;
+            }
+
+            .audit-cta h3 {
+                font-size: 1.5rem;
+                line-height: 1.3;
+            }
+
+            .audit-cta p {
+                font-size: 1rem;
+            }
+
+            .audit-cta .cta-primary {
+                padding: 1.2rem 1.5rem;
+                font-size: 0.95rem;
+                white-space: normal;
+                line-height: 1.5;
+                display: block;
+                word-wrap: break-word;
+            }
+
+            .qualifications-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .linkedin-btn {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem;
+                font-size: 0.95rem;
+            }
+
+            .masterclass-card .cta-primary {
+                padding: 1.2rem 1rem;
+                font-size: 0.95rem;
+                word-wrap: break-word;
+                line-height: 1.4;
+            }
+
+            .comparison-title {
+                font-size: 1.25rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">PSYQUITY</div>
+            <ul class="nav-links">
+                <li><a href="#masterclass">Masterclass</a></li>
+                <li><a href="#audit">1:1 Review</a></li>
+                <li><a href="#credentials">Credentials</a></li>
+                <li><a href="#support">Support</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">SYSTEMATIC TECHNICAL TRADING</p>
+            <h1>Scale Your Financial Equity by <span class="highlight">Mastering Psychological Equity</span></h1>
+            <p class="hero-description">
+                In institutional trading, emotion is the enemy. I do not predict—I execute. 
+                Six years of managing ₹3+ Crore has taught me one truth: systematic, rule-based strategies 
+                are the only path to consistent profitability.
+            </p>
+            <div class="cta-group">
+                <a href="#masterclass" class="cta-primary">View Masterclass</a>
+                <a href="#audit" class="cta-secondary">Book 1:1 Review</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Institutional Advantage -->
+    <section class="institutional">
+        <div class="institutional-container">
+            <p class="section-label">THE INSTITUTIONAL ADVANTAGE</p>
+            <h2 class="section-title">Experience That Manages Real Capital</h2>
+            
+            <div class="institutional-stats">
+                <div class="stat-box">
+                    <div class="stat-number">6+</div>
+                    <div class="stat-label">Years in Prop Desks & Fund Management</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">₹3Cr+</div>
+                    <div class="stat-label">Assets Under Management</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Systematic Execution Model</div>
+                </div>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-card retail">
+                    <h3 class="comparison-title">Retail Guessing</h3>
+                    <ul class="comparison-list">
+                        <li>Trading based on gut feelings and market sentiment</li>
+                        <li>Chasing breakouts without confirmation</li>
+                        <li>Inconsistent position sizing and risk management</li>
+                        <li>Revenge trading after losses</li>
+                        <li>No documented strategy or trading plan</li>
+                        <li>Ignoring drawdown limits</li>
+                    </ul>
+                </div>
+
+                <div class="comparison-card institutional">
+                    <h3 class="comparison-title">Institutional Systems</h3>
+                    <ul class="comparison-list">
+                        <li>Rule-based entry and exit criteria, executed without emotion</li>
+                        <li>Pre-defined confirmation signals and filters</li>
+                        <li>Mathematical position sizing based on risk percentage</li>
+                        <li>Strict adherence to daily loss limits</li>
+                        <li>Documented, backtested strategies</li>
+                        <li>Professional-grade risk management protocols</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Masterclass Section -->
+    <section id="masterclass" class="masterclass">
+        <div class="masterclass-container">
+            <div class="masterclass-content">
+                <p class="section-label">THE FOUNDATION</p>
+                <h2>Systematic Technical Trading Masterclass</h2>
+                <p>
+                    This is not a trading course. This is a surgical intervention designed to rewire 
+                    how you approach markets. Over three intensive hours, I will dismantle the 
+                    discretionary habits keeping you unprofitable and rebuild your execution framework 
+                    on institutional principles.
+                </p>
+
+                <ul class="curriculum">
+                    <li>
+                        <div class="curriculum-title">Module 1: The Psychology-Performance Loop</div>
+                        <div class="curriculum-desc">
+                            Why 90% of traders fail not because of strategy, but because of psychological 
+                            equity deficits. Understanding the feedback cycle between mindset and execution.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="curriculum-title">Module 2: Building Rule-Based Systems</div>
+                        <div class="curriculum-desc">
+                            From discretionary chaos to systematic clarity. Defining precise entry criteria, 
+                            exit rules, position sizing, and risk parameters that remove emotion entirely.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="curriculum-title">Module 3: Risk Management for Funded Accounts</div>
+                        <div class="curriculum-desc">
+                            Prop firm challenges demand institutional discipline. Daily loss limits, 
+                            maximum drawdown management, and position sizing mathematics.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="curriculum-title">Module 4: Performance Tracking & Optimization</div>
+                        <div class="curriculum-desc">
+                            Using your trading journal as a diagnostic tool. Identifying leaks, 
+                            calculating expectancy, and refining your edge through data analysis.
+                        </div>
+                    </li>
+                </ul>
+
+                <p style="color: var(--muted-text); margin-bottom: 2rem;">
+                    <strong style="color: var(--pure-white);">What Separates This Masterclass:</strong><br>
+                    I have managed real capital at prop desks. I have seen strategies that work and 
+                    patterns that fail. This is not theory—this is the distilled wisdom of six years 
+                    executing under institutional conditions.
+                </p>
+            </div>
+
+            <div class="masterclass-card">
+                <p class="price-tag">INTENSIVE SESSION</p>
+                <div class="price">3 Hours</div>
+                <p class="duration">Live • Interactive • Actionable</p>
+
+                <div class="bonus-badge">
+                    <strong>BONUS:</strong> Lifetime Access to Private Trading Psychology Community
+                </div>
+
+                <ul class="benefits">
+                    <li>Professional Trading Journal Template (Excel & Notion Guide)</li>
+                    <li>Strategy Builder Worksheet</li>
+                    <li>Risk Management Calculator</li>
+                    <li>Complete Presentation Deck</li>
+                    <li>Private Community for Psychology Support</li>
+                    <li>Lifetime Material Access</li>
+                </ul>
+
+                <a href="https://calendly.com/mehulbagga/systematic-technical-trading-masterclass" 
+                   target="_blank" class="cta-primary" style="display: block; text-align: center;">
+                    Schedule via Calendly
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1:1 Audit Section -->
+    <section id="audit" class="audit">
+        <div class="audit-container">
+            <div class="audit-intro">
+                <p class="section-label">HIGH-TICKET OPTIMIZATION</p>
+                <h2>1:1 Trading Performance Review</h2>
+                <p>
+                    You have a strategy. You have some wins. But the leaks in your execution, 
+                    risk management, or psychology are preventing you from scaling. This is a 
+                    professional-grade audit—a surgical review of your trading operation designed 
+                    to identify and fix what is costing you capital.
+                </p>
+            </div>
+
+            <div class="audit-grid">
+                <div class="audit-feature">
+                    <div class="audit-icon">📊</div>
+                    <h3>Strategy Review & Optimization</h3>
+                    <p>
+                        I will dissect your current trading approach: entry logic, exit criteria, 
+                        timeframe selection, and indicator usage. We will identify what works, 
+                        eliminate what does not, and refine your edge.
+                    </p>
+                </div>
+
+                <div class="audit-feature">
+                    <div class="audit-icon">🛡️</div>
+                    <h3>Risk Management Audit</h3>
+                    <p>
+                        Position sizing errors, inadequate stop-loss placement, and poor drawdown 
+                        management destroy more accounts than bad entries. I will calculate your 
+                        optimal risk per trade and build guardrails to protect your capital.
+                    </p>
+                </div>
+
+                <div class="audit-feature">
+                    <div class="audit-icon">🧠</div>
+                    <h3>Psychology Assessment</h3>
+                    <p>
+                        We will identify your psychological leaks: revenge trading, fear of missing out, 
+                        overtrading, or inability to cut losses. I will prescribe specific behavioral 
+                        protocols to build discipline.
+                    </p>
+                </div>
+
+                <div class="audit-feature">
+                    <div class="audit-icon">📈</div>
+                    <h3>Trade History Review</h3>
+                    <p>
+                        Bring your trading journal. I will analyze your recent trades to spot patterns 
+                        you cannot see yourself: recurring mistakes, setup quality issues, and execution errors.
+                    </p>
+                </div>
+
+                <div class="audit-feature">
+                    <div class="audit-icon">🎯</div>
+                    <h3>Custom Action Plan</h3>
+                    <p>
+                        You will leave with a written action plan: specific changes to implement, rules 
+                        to follow, metrics to track, and a roadmap for the next 30-90 days of improvement.
+                    </p>
+                </div>
+
+                <div class="audit-feature">
+                    <div class="audit-icon">📧</div>
+                    <h3>2-Week Email Support</h3>
+                    <p>
+                        Implementation is where most fail. You will have direct email access to me for 
+                        two weeks post-session to ensure you are executing the plan correctly.
+                    </p>
+                </div>
+            </div>
+
+            <div class="audit-cta">
+                <h3>This Is For Traders Who Are Serious</h3>
+                <p>
+                    If you are looking for motivation or generic advice, this is not for you. 
+                    This is for traders who have capital, have a strategy, and need surgical 
+                    intervention to eliminate leaks and scale profitably.
+                </p>
+                <a href="https://calendly.com/mehulbagga/45min" 
+                   target="_blank" class="cta-primary">
+                    Schedule 1:1 Review via Calendly
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Credentials Section -->
+    <section id="credentials" class="credentials">
+        <div class="credentials-container">
+            <p class="section-label">YOUR INSTRUCTOR</p>
+            <h2>Mehul Bagga</h2>
+            
+            <div class="credentials-content">
+                <div class="credentials-intro">
+                    <p>
+                        Six years of institutional trading experience managing ₹3+ Crore across prop desks 
+                        and fund management. My approach is rooted in systematic execution, behavioral finance, 
+                        and technical analysis backed by professional certifications.
+                    </p>
+                </div>
+
+                <div class="qualifications-grid">
+                    <div class="qualification-card">
+                        <div class="qual-icon">🎓</div>
+                        <h3>PGDM in Finance</h3>
+                        <p>Institute of Management Technology (IMT)</p>
+                    </div>
+
+                    <div class="qualification-card">
+                        <div class="qual-icon">📊</div>
+                        <h3>CFA Investment Foundations</h3>
+                        <p>CFA Institute Program</p>
+                    </div>
+
+                    <div class="qualification-card">
+                        <div class="qual-icon">📈</div>
+                        <h3>CMT Level 2 (Pursuing)</h3>
+                        <p>Chartered Market Technician</p>
+                    </div>
+
+                    <div class="qualification-card">
+                        <div class="qual-icon">🏦</div>
+                        <h3>NISM Certifications</h3>
+                        <p>National Institute of Securities Management</p>
+                    </div>
+                </div>
+
+                <div class="linkedin-connect">
+                    <p>Connect with me on LinkedIn to see my professional background and trading insights.</p>
+                    <a href="https://linkedin.com/in/mehulbagga96" target="_blank" class="linkedin-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 10px;">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                        View LinkedIn Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support" class="support">
+        <div class="support-container">
+            <p class="section-label">PSYQUITY SUPPORT</p>
+            <h2>Professional Inquiries</h2>
+            <p class="support-subtitle">
+                For custom queries, institutional partnerships, or specific trading consultation requests.
+            </p>
+
+            <div class="success-message" id="successMessage">
+                Thank you for your inquiry. We will review your submission and respond within 24-48 hours.
+            </div>
+
+            <form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="aum">Current AUM (Assets Under Management) *</label>
+                    <select id="aum" name="aum" required>
+                        <option value="">Select Range</option>
+                        <option value="0-1L">₹0 - ₹1 Lakh</option>
+                        <option value="1-5L">₹1 - ₹5 Lakh</option>
+                        <option value="5-10L">₹5 - ₹10 Lakh</option>
+                        <option value="10-25L">₹10 - ₹25 Lakh</option>
+                        <option value="25-50L">₹25 - ₹50 Lakh</option>
+                        <option value="50L-1Cr">₹50 Lakh - ₹1 Crore</option>
+                        <option value="1Cr+">₹1 Crore+</option>
+                        <option value="seeking">Seeking Funded Account</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Inquiry Type *</label>
+                    <select id="subject" name="subject" required>
+                        <option value="">Select Subject</option>
+                        <option value="masterclass">Masterclass Question</option>
+                        <option value="audit">1:1 Review Inquiry</option>
+                        <option value="institutional">Institutional Partnership</option>
+                        <option value="consultation">Custom Consultation</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">PSYQUITY</div>
+            <p class="footer-tagline">
+                Improving Psychological Equity to Scale Financial Equity
+            </p>
+            <div class="footer-links">
+                <a href="#masterclass">Masterclass</a>
+                <a href="#audit">1:1 Review</a>
+                <a href="#credentials">Credentials</a>
+                <a href="#support">Support</a>
+                <a href="mailto:contact@psyquity.com">contact@psyquity.com</a>
+            </div>
+            <p class="copyright">
+                © 2024 PsyQuity. All rights reserved. | Systematic Technical Trading | Rule-Based Execution
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Create mailto link
+            const subject = encodeURIComponent(`PsyQuity Inquiry: ${data.subject} - ${data.name}`);
+            const body = encodeURIComponent(`
+Name: ${data.name}
+Email: ${data.email}
+Phone: ${data.phone || 'Not provided'}
+Current AUM: ${data.aum}
+Inquiry Type: ${data.subject}
+
+Message:
+${data.message}
+            `);
+            
+            window.location.href = `mailto:contact@psyquity.com?subject=${subject}&body=${body}`;
+            
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            event.target.reset();
+            
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
